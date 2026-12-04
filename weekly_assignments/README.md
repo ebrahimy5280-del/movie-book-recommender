@@ -39,6 +39,15 @@
 
 ---
 
+### ۵. جلسه هفتم: سیستم پیشنهاددهنده (Collaborative & Content-Based) و خوشه‌بندی K-Means
+- **فایل:** `lab5_recommender_clustering.ipynb`
+- **شرح تفصیلی:** پیاده‌سازی سیستم پیشنهاددهنده غذا برای ۴۰ دانشجو و ۱۵ آیتم (با نرخ خلوتی ۳۰٪) در دو بخش و انجام چالش‌های ارزیابی و تنظیم پارامتر:
+  1. **بخش اول (دستی با NumPy):** پنهان‌سازی ۲۰٪ از امتیازهای شناخته‌شده به عنوان مجموعه آزمون، تعریف مدل پایه میانگین آیتم (`Item Mean Baseline`)، نرمال‌سازی امتیازها با کسر میانگین هر کاربر (`User-Mean Centering`)، محاسبه ماتریس شباهت کسینوسی و پیش‌بینی امتیاز با فیلتر مشارکتی همسایه‌محور (`k=5`).
+  2. **بخش دوم (با Scikit-Learn):** اعتبارسنجی شباهت کسینوسی، تحلیل شاخص `Silhouette` برای $k=2$ تا $6$، خوشه‌بندی کاربران با الگوریتم `K-Means` ($k=3$) و ترسیم نقشه حرارتی (Heatmap) پروفایل هر خوشه، و پیاده‌سازی پیشنهاددهنده مبتنی بر محتوا با `TF-IDF` برای حل مشکل شروع سرد (Cold Start).
+  3. **چالش‌های توسعه:** تحلیل حساسیت پارامتر تعداد همسایه‌ها ($k$ از ۱ تا ۱۵) همراه با نمودار تغییرات RMSE و یافتن نقطه بهینه ($k=3$)، و ارزیابی کیفیت پیشنهادهای برتر با معیار `Precision@3`.
+
+---
+
 ## 📊 جدول مشخصات و وضعیت تحویل کلیه تمرین‌ها
 
 <table dir="rtl" style="width: 100%; text-align: right;">
@@ -78,6 +87,13 @@
       <td style="text-align: right;">یادگیری ماشین، تله دقت و بازی نیم</td>
       <td style="text-align: right;" dir="ltr"><a href="lab4_nim_ml_sklearn.ipynb"><code>lab4_nim_ml_sklearn.ipynb</code></a></td>
       <td style="text-align: right;">Supervised Learning, k-NN, Decision Tree, Logistic Regression, nim_sum, F1-Score, Overfitting Curve</td>
+      <td style="text-align: right;">تکمیل ✅</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>هفتم</b></td>
+      <td style="text-align: right;">سیستم پیشنهاددهنده و خوشه‌بندی</td>
+      <td style="text-align: right;" dir="ltr"><a href="lab5_recommender_clustering.ipynb"><code>lab5_recommender_clustering.ipynb</code></a></td>
+      <td style="text-align: right;">Collaborative Filtering, Cosine Similarity, K-Means, Silhouette, TF-IDF, Tuning k, Precision@3</td>
       <td style="text-align: right;">تکمیل ✅</td>
     </tr>
   </tbody>
@@ -310,12 +326,12 @@
 
 ### ۱. ارزیابی اولیه مدل‌ها با ویژگی‌های خام (نمایش تجربی تله دقت)
 در این آزمایش با ویژگی‌های خام $p_1, p_2, p_3$، عملکرد مدل‌ها روی داده آزمون ($30\%$) به شرح زیر ثبت گردید:
-- **مدل پایه (Dummy Baseline - همواره پیش‌بینی برد):** دقت $0.877$، ضریب Recall برابر $0.000$[cite: 2]
-- **مدل k-NN دستی و آماده ($k=3$):** دقت $0.760$، ضریب Recall برابر $0.000$ (عملکردی ضعیف‌تر از Baseline!)[cite: 2]
-- **مدل درخت تصمیم (Decision Tree):** دقت $0.734$، ضریب Recall برابر $0.000$[cite: 2]
+- **مدل پایه (Dummy Baseline - همواره پیش‌بینی برد):** دقت $0.877$، ضریب Recall برابر $0.000$
+- **مدل k-NN دستی و آماده ($k=3$):** دقت $0.760$، ضریب Recall برابر $0.000$ (عملکردی ضعیف‌تر از Baseline!)
+- **مدل درخت تصمیم (Decision Tree):** دقت $0.734$، ضریب Recall برابر $0.000$
 - **ماتریس درهم‌ریختگی مدل k-NN دستی روی داده آزمون:**  
   $$\text{TP}=0 \quad | \quad \text{FP}=14 \quad | \quad \text{FN}=18 \quad | \quad \text{TN}=122$$  
-  *(مدل به دلیل توزیع نامتوازن، حتی موفق به شناسایی یک نمونه از وضعیت‌های بازنده واقعی نشده است که نماد بارز تله دقت است)*[cite: 2].
+  *(مدل به دلیل توزیع نامتوازن، حتی موفق به شناسایی یک نمونه از وضعیت‌های بازنده واقعی نشده است که نماد بارز تله دقت است)*.
 
 ---
 
@@ -460,7 +476,86 @@
   </tbody>
 </table>
 
-- **تفسیر نمودار بیش‌برازش:** با افزایش عمق به ۱۰، دقت روی داده آموزش تا **۹۴.۷٪** بالا می‌رود، اما دقت آزمون با روندی نزولی تا **۷۴.۰٪** سقوط می‌کند و ضریب Recall در تمامی عمق‌ها روی **۰.۰** باقی می‌ماند[cite: 10]. این پدیده اثبات می‌کند که درخت تصمیم در غیاب ویژگی مناسب، تنها داده‌های آموزشی را حفظ می‌کند و قادر به تعمیم الگوی باخت نیست[cite: 2].
+- **تفسیر نمودار بیش‌برازش:** با افزایش عمق به ۱۰، دقت روی داده آموزش تا **۹۴.۷٪** بالا می‌رود، اما دقت آزمون با روندی نزولی تا **۷۴.۰٪** سقوط می‌کند و ضریب Recall در تمامی عمق‌ها روی **۰.۰** باقی می‌ماند. این پدیده اثبات می‌کند که درخت تصمیم در غیاب ویژگی مناسب، تنها داده‌های آموزشی را حفظ می‌کند و قادر به تعمیم الگوی باخت نیست.
+
+---
+
+## 🔬 بخش پنجم: جزئیات تحلیلی تمرین جلسه هفتم (سیستم پیشنهاددهنده و خوشه‌بندی - `lab5`)
+
+### ۱. جدول مقایسه کمی مدل‌ها و خروجی چالش‌های توسعه (`lab5_recommender_clustering.ipynb`)
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">مدل / تنظیمات ارزیابی‌شده</th>
+      <th style="text-align: right;">معیار سنجش</th>
+      <th style="text-align: right;">مقدار عددی خروجی</th>
+      <th style="text-align: right;">تحلیل عملکرد و رفتار مدل</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>Item Mean (Baseline)</b></td>
+      <td style="text-align: right;">RMSE</td>
+      <td style="text-align: right;" dir="ltr"><code>1.254</code></td>
+      <td style="text-align: right;">مدل مرجع ساده بر اساس میانگین امتیاز هر غذا (خطای بالا)</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>Collaborative Filtering (k=5)</b></td>
+      <td style="text-align: right;">RMSE</td>
+      <td style="text-align: right;" dir="ltr"><code>0.984</code></td>
+      <td style="text-align: right;">کاهش ۲۱.۵٪ خطا با استفاده از شباهت کسینوسی و مرکزی‌سازی امتیازها</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>چالش ۱: تنظیم پارامتر همسایه (Optimal k=3)</b></td>
+      <td style="text-align: right;">Min RMSE</td>
+      <td style="text-align: right;" dir="ltr"><code>0.960</code></td>
+      <td style="text-align: right;">کمترین خطای پیش‌بینی در بازه $k=1$ تا $15$؛ حذف نویز همسایه‌های نامرتبط</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>چالش ۲: ارزیابی پیشنهادهای برتر (Top-3)</b></td>
+      <td style="text-align: right;">Precision@3</td>
+      <td style="text-align: right;" dir="ltr"><code>0.319</code></td>
+      <td style="text-align: right;">سنجش دقت ۳ پیشنهاد اول برای آیتم‌های محبوب کاربر (امتیاز $\ge 4$)</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+### ۲. جدول تفسیر تحلیلی سیستم پیشنهاددهنده و خوشه‌بندی (مشاهده ⬅️ دلیل ⬅️ نتیجه)
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">مشاهده (Observation)</th>
+      <th style="text-align: right;">دلیل علمی و داده‌ای (Reason)</th>
+      <th style="text-align: right;">نتیجه‌گیری و تصمیم مهندسی (Conclusion)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>خطای RMSE فیلتر مشارکتی (<code>0.984</code> و در نقطه بهینه <code>0.960</code>) بسیار کمتر از مدل پایه (<code>1.254</code>) است.</b></td>
+      <td style="text-align: right;">سلیقه‌ها در داده ساختار خوشه‌ای دارند و همسایه‌های هم‌سلیقه الگوهای امتیازدهی را به‌درستی پیش‌بینی می‌کنند.</td>
+      <td style="text-align: right;">فیلتر مشارکتی شخصی‌سازی‌شده برتری محسوسی نسبت به میانگین‌گیری عمومی دارد.</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>انطباق تقریباً کامل خوشه‌های K-Means ($k=3$) با ۳ گروه سلیقه‌ای پنهان.</b></td>
+      <td style="text-align: right;">کسر میانگین امتیاز هر دانشجو (<code>User-Mean Centering</code>) سوگیری سخت‌گیری کاربران را خنثی کرده است.</td>
+      <td style="text-align: right;">بدون نیاز به برچسب‌های قبلی، الگوهای پنهان سلیقه کاربران کشف شد.</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>شاخص Silhouette بهترین عدد را <code>k=2</code> (<code>0.277</code>) نشان داد، در حالی که ۳ گروه واقعی وجود دارد.</b></td>
+      <td style="text-align: right;">هم‌پوشانی جزئی بین دو گروه سلیقه‌ای در ماتریس امتیازهای ناقص باعث کاهش فاصله خوشه‌ها شده است.</td>
+      <td style="text-align: right;">در تعیین تعداد خوشه‌ها نباید صرفاً به یک معیار ریاضی تکیه کرد و دانش دامنه ضروری است.</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>در روش مبتنی بر متن (TF-IDF)، غذای <code>falafel</code> بیشترین شباهت را به <code>lentil stew</code> (<code>0.29</code>) داشت.</b></td>
+      <td style="text-align: right;">اشتراک کلمات کلیدی توصیفی (مانند <code>vegetarian</code> و <code>herbs</code>) در بردارهای TF-IDF.</td>
+      <td style="text-align: right;">برای حل مشکل شروع سرد (Cold Start) اقلام جدید بدون امتیاز، توصیف متنی راهکار مؤثری است.</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
