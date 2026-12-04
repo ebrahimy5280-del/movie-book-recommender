@@ -10,7 +10,7 @@
 ---
 
 > 💡 **چکیده اجرایی و معماری کلان پروژه:**  
-> سامانه حاضر یک سیستم پیشنهاددهنده هوشمند چندحوزه‌ای (Cross-Domain Recommender System) است که با هدف مدل‌سازی، پیش‌بینی و پالایش علایق کاربران در دو رسانه مکمل فیلم و کتاب بر مبنای اصول مهندسی نرم‌افزار، چارچوب‌های عامل هوشمند و یادگیری ماشین طراحی و توسعه داده شده است. ساختار این مخزن به‌گونه‌ای طراحی شده که تفکیک کاملی میان تکالیف هفتگی آزمایشگاه و فازهای تخصصی توسعه سامانه برقرار سازد و تمامی مراحل از مدل‌سازی تئوری در قالب چارچوب‌های عامل‌ها تا ممیزی کیفیت داده، مهندسی ویژگی‌ها و معماری مدل‌های پایه را با رعایت استانداردهای آکادمیک و فنی ارائه دهد.
+> سامانه حاضر یک سیستم پیشنهاددهنده هوشمند چندحوزه‌ای (Cross-Domain Recommender System) است که با هدف مدل‌سازی، پیش‌بینی و پالایش علایق کاربران در دو رسانه مکمل فیلم و کتاب بر مبنای اصول مهندسی نرم‌افزار، چارچوب‌های عامل هوشمند و یادگیری ماشین طراحی و توسعه داده شده است. ساختار این مخزن به‌گونه‌ای طراحی شده که تفکیک کاملی میان تکالیف هفتگی آزمایشگاه و فازهای تخصصی توسعه سامانه برقرار سازد و تمامی مراحل از مدل‌سازی تئوری در قالب چارچوب‌های عامل‌ها تا ممیزی کیفیت داده، مهندسی ویژگی‌ها، معماری مدل‌های پایه و ارزیابی الگوریتم اصلی را با رعایت استانداردهای آکادمیک و فنی ارائه دهد.
 
 ---
 
@@ -62,6 +62,12 @@ movie-book-recommender/
 │   │   ├── DESIGN.md                       # سند معماری، فرمولاسیون ریاضی مدل‌های پایه، منظم‌سازی و متریک‌ها
 │   │   └── README.md                       # گزارش تحلیلی نقش طراح سیستم و مهار تله دقت در سیستم‌های پیشنهاددهنده
 │   │
+│   ├── Step-5/                             # گام پنجم: ممیزی داده‌ها و ارزیابی الگوریتم اصلی (Data & Evaluation)
+│   │   ├── Data_and_Evaluation.ipynb       # نوت‌بوک ممیزی داده‌ها، ارزیابی RMSE/MAE، معیارهای Top-3 و تحلیل حساسیت k
+│   │   ├── step5_evaluation_charts.png     # نمودارهای سه‌گانه مقایسه خطای مدل‌ها، بهینه‌سازی k و توزیع باقیمانده‌ها
+│   │   ├── media_ratings.csv               # ماتریس تعاملات چندحوزه‌ای ممیزی‌شده (۴۰ کاربر × ۱۵ اثر فیلم و کتاب)
+│   │   └── README.md                       # گزارش تحلیلی، جداول مقایسه‌ای و تفسیر مشاهده-دلیل-نتیجه گام پنجم
+│   │
 │   ├── environment.yml                     # تعریف مشخصات و وابستگی‌های محیط ایزوله Conda
 │   └── requirements.txt                    # فهرست دقیق پکیج‌های پایتون جهت نصب با pip
 │
@@ -70,7 +76,7 @@ movie-book-recommender/
 
 ---
 
-## 📊 داشبورد وضعیت و ماتریس پیشرفت فازهای چهارگانه پروژه
+## 📊 داشبورد وضعیت و ماتریس پیشرفت فازهای پنج‌گانه پروژه
 
 <table dir="rtl" style="width: 100%; text-align: right;">
   <thead>
@@ -104,6 +110,12 @@ movie-book-recommender/
       <td style="text-align: right;"><b>گام چهارم (Step-4)</b></td>
       <td style="text-align: right;">مهار تله دقت، فرمولاسیون ریاضی مدل‌های پایه (Global Mean، Biases و Popularity)، گزینش معیارهای ارزیابی (RMSE, MAE, Recall@K, NDCG@K) و تدوین سند معماری</td>
       <td style="text-align: right;" dir="ltr"><a href="movie_book_recommender_project/Step-4/DESIGN.md"><code>DESIGN.md</code></a>, <a href="movie_book_recommender_project/Step-4/README.md"><code>README.md</code></a></td>
+      <td style="text-align: right;">✔️ تکمیل و مستندسازی شد</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>گام پنجم (Step-5)</b></td>
+      <td style="text-align: right;">ممیزی داده‌ها، ارزیابی الگوریتم اصلی (Collaborative Filtering) در برابر مدل‌های پایه، محاسبه RMSE/MAE و Precision@3/Recall@3 و تحلیل حساسیت پارامتر k</td>
+      <td style="text-align: right;" dir="ltr"><a href="movie_book_recommender_project/Step-5/Data_and_Evaluation.ipynb"><code>Data_and_Evaluation.ipynb</code></a>, <a href="movie_book_recommender_project/Step-5/step5_evaluation_charts.png"><code>step5_evaluation_charts.png</code></a>, <a href="movie_book_recommender_project/Step-5/README.md"><code>README.md</code></a></td>
       <td style="text-align: right;">✔️ تکمیل و مستندسازی شد</td>
     </tr>
   </tbody>
@@ -351,6 +363,77 @@ movie-book-recommender/
 
 ---
 
+## 🎯 فاز پنجم: ممیزی داده‌ها و ارزیابی الگوریتم اصلی (Step-5 — Data & Evaluation)
+
+در گام پنجم، مسئولیت **آماده‌سازی و ممیزی داده‌های ورودی، تعریف پروتکل اعتبارسنجی بدون نشت داده و ارزیابی کمی و کیفی الگوریتم اصلی** ([`Data_and_Evaluation.ipynb`](movie_book_recommender_project/Step-5/Data_and_Evaluation.ipynb)) با موفقیت اجرا و مستندسازی شد:
+
+### ۱. خلاصه آماری ممیزی داده‌های چندحوزه‌ای (`media_ratings.csv`)
+- **ابعاد ماتریس تعاملات:** ۴۰ کاربر (`user_0` تا `user_39`) در برابر ۱۵ عنوان کتاب و فیلم در سه حوزه سلیقه‌ای متمایز (مجموعاً ۶۰۰ خانه).
+- **پوشش و تخلخل داده:** ۴۱۲ امتیاز ثبت‌شده و ۱۸۸ خانه خالی (`NaN`) معادل نرخ خلوتی **۳۱.۳٪**.
+- **تفکیک Train / Test و کنترل نشت داده:** ۳۳۰ تعامل (۸۰٪) برای آموزش و ۸۲ تعامل (۲۰٪) برای آزمون پنهان شدند و **صفر تداخل (Data Leakage = 0)** میان دو مجموعه اثبات گردید.
+
+### ۲. جدول مقایسه کمی عملکرد الگوریتم اصلی در برابر مدل‌های پایه
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">مدل ارزیابی‌شده (Model)</th>
+      <th style="text-align: right;">خطای RMSE <i>(کمتر = بهتر)</i></th>
+      <th style="text-align: right;">خطای MAE <i>(کمتر = بهتر)</i></th>
+      <th style="text-align: right;">درصد بهبود RMSE نسبت به پایه ۱</th>
+      <th style="text-align: right;">تحلیل فنی عملکرد</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>1. Item Mean (Baseline 1)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.1874</code></td>
+      <td style="text-align: right;" dir="ltr"><code>1.0040</code></td>
+      <td style="text-align: right;">— (مبنا)</td>
+      <td style="text-align: right;">خطای بالا به دلیل نادیده گرفتن سلیقه فردی کاربران</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>2. Collaborative Filtering (Main, k=5)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.0124</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.8154</code></td>
+      <td style="text-align: right;"><b>۱۴.۷٪ بهبود</b></td>
+      <td style="text-align: right;">کاهش چشمگیر خطا با یافتن همسایه‌های هم‌سلیقه</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>3. Collaborative Filtering (Optimal, k=7)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.9969</code></td>
+      <td style="text-align: right;">—</td>
+      <td style="text-align: right;"><b>۱۶.۰٪ بهبود</b></td>
+      <td style="text-align: right;">دستیابی به نقطه بهینه تعداد همسایه‌ها در تحلیل حساسیت</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>4. K-Means Cluster Mean (Baseline 2)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.9030</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.7030</code></td>
+      <td style="text-align: right;"><b>۲۳.۹٪ بهبود</b></td>
+      <td style="text-align: right;">کمترین خطای عددی به دلیل تجمیع کل اعضای خوشه سلیقه‌ای</td>
+    </tr>
+  </tbody>
+</table>
+
+- **شاخص‌های ارزیابی رتبه‌بندی (با آستانه رضایت امتیاز $\ge 4$):**
+  - **Precision@3 (دقت ۳ پیشنهاد اول):** `0.333`
+  - **Recall@3 (پوشش آثار موردعلاقه کاربر در ۳ پیشنهاد اول):** `0.603`
+
+### ۳. خروجی نمودارهای تحلیلی و تفسیر علمی (مشاهده، دلیل، نتیجه)
+
+<div align="center">
+
+![نمودارهای ارزیابی گام پنجم](movie_book_recommender_project/Step-5/step5_evaluation_charts.png)
+
+</div>
+
+- **مشاهده:** الگوریتم فیلتر مشارکتی همسایه‌محور (`CF`) خطای RMSE را **۱۴.۷٪** (و در حالت بهینه $k=7$ تا **۱۶.۰٪**) نسبت به میانگین ساده بهبود داد، شاخص بازیابی `Recall@3 = 0.603` را ثبت کرد و مدل پایه خوشه‌بندی `K-Means` به کمترین خطای عددی (`0.9030`) رسید.
+- **دلیل:** نرمال‌سازی امتیازها با میانگین هر کاربر (`User-Mean Centering`) سوگیری سخت‌گیری کاربران را خنثی کرد؛ همچنین در تحلیل حساسیت پارامتر $k$، تعداد همسایه $k=7$ بهترین تعادل را میان حذف نویز تک‌همسایه و جلوگیری از ورود سلیقه‌های نامرتبط برقرار ساخت و توزیع متقارن خطاهای باقیمانده حول صفر عدم وجود سوگیری (Bias) را تایید نمود.
+- **نتیجه:** ترکیب خوشه‌بندی کاربران با فیلتر مشارکتی شخصی‌سازی‌شده در نقطه بهینه $k=7$، دقت و پوشش بسیار بالایی برای پیشنهاد فیلم‌ها و کتاب‌های متناسب با علاقه هر کاربر فراهم می‌کند. (گزارش تفصیلی در [`Step-5/README.md`](movie_book_recommender_project/Step-5/README.md)).
+
+---
+
 ## 🧪 بخش تکالیف و کارگاه‌های هفتگی آزمایشگاه هوش مصنوعی
 
 کلیه تمرین‌های پنج جلسه نخست در پوشه اختصاصی `weekly_assignments/` مستندسازی و اجرا شده‌اند:
@@ -420,7 +503,7 @@ movie-book-recommender/
     <tr>
       <td style="text-align: right;"><b>Scikit-Learn</b></td>
       <td style="text-align: right;" dir="ltr">1.3+ / 1.4+</td>
-      <td style="text-align: right;">هسته یادگیری ماشین، مدل‌های طبقه‌بندی و محاسبه ماتریس‌های درهم‌ریختگی و شاخص‌های Precision, Recall, F1</td>
+      <td style="text-align: right;">هسته یادگیری ماشین، خوشه‌بندی K-Means، مدل‌های طبقه‌بندی و محاسبه معیارهای ارزیابی</td>
     </tr>
     <tr>
       <td style="text-align: right;"><b>Pandas</b></td>
@@ -435,12 +518,12 @@ movie-book-recommender/
     <tr>
       <td style="text-align: right;"><b>Matplotlib</b></td>
       <td style="text-align: right;" dir="ltr">3.7+ / 3.11.1</td>
-      <td style="text-align: right;">رسم گرید ۴ نمودار تحلیلی، منحنی‌های بیش‌برازش و ماتریس‌های سردرگمی با کیفیت ۳۰۰ DPI</td>
+      <td style="text-align: right;">رسم گرید ۴ نمودار تحلیلی، نمودارهای ارزیابی گام پنجم و منحنی‌های بیش‌برازش</td>
     </tr>
     <tr>
       <td style="text-align: right;"><b>Jupyter Notebook / Lab</b></td>
       <td style="text-align: right;" dir="ltr">1.1.1</td>
-      <td style="text-align: right;">محیط تعاملی توسعه و مصورسازی نتایج ممیزی، EDA و آموزش مدل‌ها</td>
+      <td style="text-align: right;">محیط تعاملی توسعه و مصورسازی نتایج ممیزی، EDA و ارزیابی مدل‌ها</td>
     </tr>
   </tbody>
 </table>
@@ -481,8 +564,12 @@ python movie_book_recommender_project/Step-2/src/evaluation.py
 cd movie_book_recommender_project/Step-3/src
 jupyter notebook eda.ipynb
 
+# اجرای نوت‌بوک ممیزی داده و ارزیابی گام پنجم
+cd ../Step-5
+jupyter notebook Data_and_Evaluation.ipynb
+
 # اجرای نوت‌بوک یادگیری ماشین تمرین هفتگی جلسه پنجم
-cd ../../../weekly_assignments
+cd ../../weekly_assignments
 jupyter notebook lab4_nim_ml_sklearn.ipynb
 ```
 
@@ -497,11 +584,10 @@ jupyter notebook lab4_nim_ml_sklearn.ipynb
 - [x] **گام سوم:** طراحی بوم گرافیکی ۴ نمودار تحلیلی با کیفیت ۳۰۰ DPI و حل تعارضات کتابخانه ترسیم
 - [x] **گام چهارم:** انتخاب و فرمولاسیون ریاضی مدل‌های پایه (Global Mean، Biases و Popularity) و تدوین `DESIGN.md`
 - [x] **گام چهارم:** گزینش معیارهای ارزیابی آفلاین پیش‌بینی و رتبه‌بندی (RMSE, MAE, Recall@K, NDCG@K)
+- [x] **گام پنجم:** ممیزی داده‌های چندحوزه‌ای، پیاده‌سازی و ارزیابی الگوریتم اصلی (Collaborative Filtering) در برابر مدل‌های پایه و تحلیل حساسیت پارامتر $k$
 - [x] **تمرین‌های هفتگی:** تکمیل کامل تکالیف جلسات ۱ تا ۵ به همراه چالش‌های ۸ جهته، Misère، nim_sum و منحنی بیش‌برازش
-- [ ] **گام پنجم:** پیاده‌سازی فیلترینگ مشارکتی مبتنی بر کاربر و آیتم (User-Based & Item-Based CF)
-- [ ] **گام پنجم:** فاکتورگیری ماتریسی با SVD و تنظیم فراپارامترها
 - [ ] **گام ششم:** پیاده‌سازی سیستم رتبه‌بندی مجدد تنوع‌محور بر پایه Maximal Marginal Relevance (MMR)
-- [ ] **گام ششم:** ارزیابی نهایی مدل‌ها روی دیتاست تست با معیارهای استاندارد و مقایسه با Baselines
+- [ ] **گام ششم:** ارزیابی نهایی و یکپارچه‌سازی ماژول‌های گروه در نسخه نهایی سامانه
 
 ---
 
