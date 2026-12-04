@@ -26,8 +26,9 @@ movie-book-recommender/
 │   ├── lab2_pathfinding.ipynb              # جلسات ۲ و ۳: مقایسه الگوریتم‌های جستجوی ناآگاهانه و آگاهانه (BFS, DFS, A*)
 │   ├── lab3_nim_minimax_eda_graphical.ipynb# جلسه ۴: بازی نیم با Minimax، هرس آلفا-بتا، EDA و چالش معکوس Misère
 │   ├── lab4_nim_ml_sklearn.ipynb           # جلسه ۵: یادگیری نظارت‌شده، تله دقت، مهندسی ویژگی nim_sum و F1
+│   ├── lab5_recommender_clustering.ipynb   # جلسه ۷: سیستم پیشنهاددهنده، خوشه‌بندی K-Means، TF-IDF، تنظیم k و Precision@3
 │   ├── tree_depth_curve.png                # نمودار استخراج‌شده تحلیل بیش‌برازش عمق درخت تصمیم (max_depth)
-│   └── README.md                           # گزارش جامع، جداول مقایسه‌ای و تحلیل مشاهده-دلیل-نتیجه تکالیف ۱ تا ۵
+│   └── README.md                           # گزارش جامع، جداول مقایسه‌ای و تحلیل مشاهده-دلیل-نتیجه تکالیف ۱ تا ۷
 │
 ├── movie_book_recommender_project/         # بسته اصلی توسعه سیستم هوشمند پیشنهاددهنده
 │   ├── Step-1/                             # گام اول: تعریف مسئله، مدل‌سازی محیط و شبیه‌سازی عامل‌ها
@@ -436,7 +437,7 @@ movie-book-recommender/
 
 ## 🧪 بخش تکالیف و کارگاه‌های هفتگی آزمایشگاه هوش مصنوعی
 
-کلیه تمرین‌های پنج جلسه نخست در پوشه اختصاصی `weekly_assignments/` مستندسازی و اجرا شده‌اند:
+کلیه تمرین‌های آزمایشگاه تا جلسه هفتم در پوشه اختصاصی `weekly_assignments/` مستندسازی و اجرا شده‌اند:
 
 <table dir="rtl" style="width: 100%; text-align: right;">
   <thead>
@@ -477,6 +478,13 @@ movie-book-recommender/
       <td style="text-align: right;">اثبات تله دقت (Dummy vs k-NN)، حل کامل با متغیر بیتی nim_sum (F1=1.000) و رسم منحنی بیش‌برازش عمق درخت (tree_depth_curve.png)</td>
       <td style="text-align: right;">تکمیل ✅</td>
     </tr>
+    <tr>
+      <td style="text-align: right;"><b>هفتم</b></td>
+      <td style="text-align: right;">سیستم پیشنهاددهنده و خوشه‌بندی</td>
+      <td style="text-align: right;" dir="ltr"><a href="weekly_assignments/lab5_recommender_clustering.ipynb"><code>lab5_recommender_clustering.ipynb</code></a></td>
+      <td style="text-align: right;">فیلتر مشارکتی (RMSE=0.984)، خوشه‌بندی K-Means، شباهت متنی TF-IDF و چالش‌های تنظیم پارامتر (Optimal k=3 با RMSE=0.960) و Precision@3=0.319</td>
+      <td style="text-align: right;">تکمیل ✅</td>
+    </tr>
   </tbody>
 </table>
 
@@ -503,7 +511,7 @@ movie-book-recommender/
     <tr>
       <td style="text-align: right;"><b>Scikit-Learn</b></td>
       <td style="text-align: right;" dir="ltr">1.3+ / 1.4+</td>
-      <td style="text-align: right;">هسته یادگیری ماشین، خوشه‌بندی K-Means، مدل‌های طبقه‌بندی و محاسبه معیارهای ارزیابی</td>
+      <td style="text-align: right;">هسته یادگیری ماشین، خوشه‌بندی K-Means، بردارسازی TF-IDF، مدل‌های طبقه‌بندی و محاسبه معیارهای ارزیابی</td>
     </tr>
     <tr>
       <td style="text-align: right;"><b>Pandas</b></td>
@@ -518,7 +526,7 @@ movie-book-recommender/
     <tr>
       <td style="text-align: right;"><b>Matplotlib</b></td>
       <td style="text-align: right;" dir="ltr">3.7+ / 3.11.1</td>
-      <td style="text-align: right;">رسم گرید ۴ نمودار تحلیلی، نمودارهای ارزیابی گام پنجم و منحنی‌های بیش‌برازش</td>
+      <td style="text-align: right;">رسم گرید ۴ نمودار تحلیلی، نمودارهای ارزیابی گام پنجم، هیت‌مپ خوشه‌ها و منحنی‌های بیش‌برازش</td>
     </tr>
     <tr>
       <td style="text-align: right;"><b>Jupyter Notebook / Lab</b></td>
@@ -568,9 +576,9 @@ jupyter notebook eda.ipynb
 cd ../Step-5
 jupyter notebook Data_and_Evaluation.ipynb
 
-# اجرای نوت‌بوک یادگیری ماشین تمرین هفتگی جلسه پنجم
+# اجرای نوت‌بوک سیستم پیشنهاددهنده و خوشه‌بندی تمرین هفتگی جلسه هفتم
 cd ../../weekly_assignments
-jupyter notebook lab4_nim_ml_sklearn.ipynb
+jupyter notebook lab5_recommender_clustering.ipynb
 ```
 
 ---
@@ -585,7 +593,7 @@ jupyter notebook lab4_nim_ml_sklearn.ipynb
 - [x] **گام چهارم:** انتخاب و فرمولاسیون ریاضی مدل‌های پایه (Global Mean، Biases و Popularity) و تدوین `DESIGN.md`
 - [x] **گام چهارم:** گزینش معیارهای ارزیابی آفلاین پیش‌بینی و رتبه‌بندی (RMSE, MAE, Recall@K, NDCG@K)
 - [x] **گام پنجم:** ممیزی داده‌های چندحوزه‌ای، پیاده‌سازی و ارزیابی الگوریتم اصلی (Collaborative Filtering) در برابر مدل‌های پایه و تحلیل حساسیت پارامتر $k$
-- [x] **تمرین‌های هفتگی:** تکمیل کامل تکالیف جلسات ۱ تا ۵ به همراه چالش‌های ۸ جهته، Misère، nim_sum و منحنی بیش‌برازش
+- [x] **تمرین‌های هفتگی:** تکمیل کامل تکالیف جلسات ۱ تا ۷ به همراه چالش‌های ۸ جهته، Misère، nim_sum، منحنی بیش‌برازش، تنظیم $k$ و Precision@3
 - [ ] **گام ششم:** پیاده‌سازی سیستم رتبه‌بندی مجدد تنوع‌محور بر پایه Maximal Marginal Relevance (MMR)
 - [ ] **گام ششم:** ارزیابی نهایی و یکپارچه‌سازی ماژول‌های گروه در نسخه نهایی سامانه
 
