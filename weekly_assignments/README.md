@@ -48,6 +48,15 @@
 
 ---
 
+### ۶. جلسه نهم: شبکه عصبی تشخیص گربه و سگ (NumPy و Scikit-Learn) و مبانی پردازش تصویر با OpenCV
+- **فایل:** `lab6_cat_dog_neural_net.ipynb`
+- **شرح تفصیلی:** طبقه‌بندی دودویی ۶۰۰ تصویر کارتونی خاکستری $32 \times 32$ (۳۰۰ گربه و ۳۰۰ سگ) در سه بخش و پیاده‌سازی چالش تنظیم تعداد نورون‌های لایه پنهان:
+  1. **بخش اول (دستی با NumPy):** تولید تصاویر با `OpenCV`، نرمال‌سازی معکوس پیکسل‌ها در بازه $[0, 1]$، پیاده‌سازی شبکه عصبی دو لایه با معماری `1024 -> 32 -> 2` (تابع فعال‌سازی `ReLU`، لایه خروجی `Softmax`، تابع خطای `Cross-Entropy` و پس‌انتشار خطای دستی) در ۴۰۰ دوره (`epoch`).
+  2. **بخش دوم (با Scikit-Learn):** مقایسه مدل‌های `DummyClassifier`، `k-NN (k=3)`، `LogisticRegression` و `MLPClassifier` و بررسی ماتریس درهم‌ریختگی و گزارش طبقه‌بندی (`classification_report`).
+  3. **بخش سوم (OpenCV و چالش توسعه):** بزرگ‌نمایی (`resize`)، نویززدایی با فیلتر گاوسی (`GaussianBlur`)، تشخیص لبه با الگوریتم `Canny` و اجرای چالش بررسی اثر اندازه لایه پنهان (`hidden_neurons` از ۴ تا ۱۲۸) همراه با رسم نمودار دقت آموزش و آزمون.
+
+---
+
 ## 📊 جدول مشخصات و وضعیت تحویل کلیه تمرین‌ها
 
 <table dir="rtl" style="width: 100%; text-align: right;">
@@ -94,6 +103,13 @@
       <td style="text-align: right;">سیستم پیشنهاددهنده و خوشه‌بندی</td>
       <td style="text-align: right;" dir="ltr"><a href="lab5_recommender_clustering.ipynb"><code>lab5_recommender_clustering.ipynb</code></a></td>
       <td style="text-align: right;">Collaborative Filtering, Cosine Similarity, K-Means, Silhouette, TF-IDF, Tuning k, Precision@3</td>
+      <td style="text-align: right;">تکمیل ✅</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>نهم</b></td>
+      <td style="text-align: right;">شبکه عصبی تشخیص گربه و سگ و OpenCV</td>
+      <td style="text-align: right;" dir="ltr"><a href="lab6_cat_dog_neural_net.ipynb"><code>lab6_cat_dog_neural_net.ipynb</code></a></td>
+      <td style="text-align: right;">Neural Network (NumPy), MLPClassifier, ReLU, Softmax, OpenCV, Canny, Hidden Neurons Tuning</td>
       <td style="text-align: right;">تکمیل ✅</td>
     </tr>
   </tbody>
@@ -553,6 +569,139 @@
       <td style="text-align: right;"><b>در روش مبتنی بر متن (TF-IDF)، غذای <code>falafel</code> بیشترین شباهت را به <code>lentil stew</code> (<code>0.29</code>) داشت.</b></td>
       <td style="text-align: right;">اشتراک کلمات کلیدی توصیفی (مانند <code>vegetarian</code> و <code>herbs</code>) در بردارهای TF-IDF.</td>
       <td style="text-align: right;">برای حل مشکل شروع سرد (Cold Start) اقلام جدید بدون امتیاز، توصیف متنی راهکار مؤثری است.</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## 🔬 بخش ششم: جزئیات تحلیلی تمرین جلسه نهم (شبکه عصبی تشخیص گربه و سگ و OpenCV - `lab6`)
+
+### ۱. جدول مقایسه کمی مدل‌ها (`lab6_cat_dog_neural_net.ipynb`)
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">الگوریتم / مدل</th>
+      <th style="text-align: right;">دقت آزمون (Test Accuracy)</th>
+      <th style="text-align: right;">تعداد خطا (از ۱۸۰ نمونه)</th>
+      <th style="text-align: right;">تحلیل عملکرد و رفتار مدل</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>Baseline (most_frequent)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.467</code></td>
+      <td style="text-align: right;">۹۶ خطا</td>
+      <td style="text-align: right;">عملکرد در حد حدس تصادفی به دلیل متوازن بودن دو کلاس (۳۰۰ گربه و ۳۰۰ سگ)</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>Neural Network (دستی با NumPy)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.978</code></td>
+      <td style="text-align: right;">۴ خطا</td>
+      <td style="text-align: right;">معماری <code>1024 → 32 → 2</code>؛ کاهش خطای Cross-Entropy از <code>0.743</code> به <code>0.006</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>Logistic Regression</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.978</code></td>
+      <td style="text-align: right;">۴ خطا</td>
+      <td style="text-align: right;">جداسازی خطی قوی روی ویژگی‌های پیکسلی معکوس‌شده</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>k-NN (k=3)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.983</code></td>
+      <td style="text-align: right;">۳ خطا</td>
+      <td style="text-align: right;">مقایسه مستقیم پیکسل‌های تصاویر مشابه در فضای ۱۰۲۴ بعدی</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>MLPClassifier (Scikit-Learn)</b></td>
+      <td style="text-align: right;" dir="ltr"><code>0.994</code></td>
+      <td style="text-align: right;">۱ خطا</td>
+      <td style="text-align: right;">بهترین عملکرد؛ ماتریس درهم‌ریختگی <code>[[84, 0], [1, 95]]</code> و <code>F1 = 0.99</code></td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+### ۲. نتایج چالش توسعه: تنظیم تعداد نورون‌های لایه پنهان (`hidden_neurons`)
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">تعداد نورون پنهان</th>
+      <th style="text-align: right;">دقت آموزش (Train Acc)</th>
+      <th style="text-align: right;">دقت آزمون (Test Acc)</th>
+      <th style="text-align: right;">وضعیت مدل</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>4</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.972</code></td>
+      <td style="text-align: right;">ظرفیت کم برای نمایش همه الگوهای جابه‌جایی سر و گوش</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>8</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.972</code></td>
+      <td style="text-align: right;">بدون تغییر نسبت به ۴ نورون</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>16</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.978</code></td>
+      <td style="text-align: right;">هم‌تراز با شبکه عصبی دستی و رگرسیون لجستیک</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>32</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.994</code></td>
+      <td style="text-align: right;"><b>نقطه بهینه (Optimal) — تنها ۱ خطا روی داده آزمون ✅</b></td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>64</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.994</code></td>
+      <td style="text-align: right;">هم‌تراز با ۳۲ نورون با هزینه محاسباتی بیشتر</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>128</b></td>
+      <td style="text-align: right;" dir="ltr"><code>1.000</code></td>
+      <td style="text-align: right;" dir="ltr"><code>0.978</code></td>
+      <td style="text-align: right;">افت تعمیم‌پذیری ناشی از پیچیدگی اضافی شبکه</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+### ۳. جدول تفسیر تحلیلی شبکه عصبی و OpenCV (مشاهده ⬅️ دلیل ⬅️ نتیجه)
+
+<table dir="rtl" style="width: 100%; text-align: right;">
+  <thead>
+    <tr>
+      <th style="text-align: right;">مشاهده (Observation)</th>
+      <th style="text-align: right;">دلیل علمی و داده‌ای (Reason)</th>
+      <th style="text-align: right;">نتیجه‌گیری و تصمیم مهندسی (Conclusion)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right;"><b>شبکه عصبی دستی (<code>0.978</code>) بسیار بهتر از Baseline (<code>0.467</code>) است و نزدیک به <code>MLPClassifier</code> (<code>0.994</code>) عمل می‌کند.</b></td>
+      <td style="text-align: right;">الگوی گوش‌های تیز گربه و گوش‌های افتاده سگ در لایه پنهان ReLU به‌خوبی یاد گرفته می‌شود؛ برتری اندک Scikit-Learn ناشی از بهینه‌ساز پیشرفته‌تر (Adam) و منظم‌سازی L2 است.</td>
+      <td style="text-align: right;">پس‌انتشار خطای دستی کاملاً درست پیاده‌سازی شده و استفاده از بهینه‌سازهای مدرن دقت را بیشتر بهبود می‌دهد.</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>تعداد ۳۲ و ۶۴ نورون پنهان بیشترین دقت آزمون (<code>0.994</code>) را ثبت کردند و افزایش آن به ۱۲۸ باعث افت به <code>0.978</code> شد.</b></td>
+      <td style="text-align: right;">با افزایش ظرفیت شبکه فراتر از نیاز داده، مدل بدون افزودن تعمیم‌پذیری شروع به حفظ کردن نویزهای تصادفی تصاویر می‌کند.</td>
+      <td style="text-align: right;">انتخاب اندازه متعادل لایه پنهان (۳۲ نورون) هم دقت بهینه می‌دهد و هم هزینه محاسباتی را پایین نگه می‌دارد.</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>در OpenCV، اعمال <code>GaussianBlur</code> پیش از <code>Canny</code> دقیقاً ۱۲۸ پیکسل لبه استخراج کرد.</b></td>
+      <td style="text-align: right;">فیلتر گاوسی نویز دوربین اضافه‌شده به تصویر را حذف می‌کند و از ایجاد لبه‌های کاذب جلوگیری می‌نماید.</td>
+      <td style="text-align: right;">پیش‌پردازش و نویززدایی تصویر پیش‌نیاز اصلی استخراج ویژگی‌های معتبر در بینایی ماشین است.</td>
     </tr>
   </tbody>
 </table>
