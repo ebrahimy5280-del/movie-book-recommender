@@ -27,8 +27,9 @@ movie-book-recommender/
 │   ├── lab3_nim_minimax_eda_graphical.ipynb# جلسه ۴: بازی نیم با Minimax، هرس آلفا-بتا، EDA و چالش معکوس Misère
 │   ├── lab4_nim_ml_sklearn.ipynb           # جلسه ۵: یادگیری نظارت‌شده، تله دقت، مهندسی ویژگی nim_sum و F1
 │   ├── lab5_recommender_clustering.ipynb   # جلسه ۷: سیستم پیشنهاددهنده، خوشه‌بندی K-Means، TF-IDF، تنظیم k و Precision@3
+│   ├── lab6_cat_dog_neural_net.ipynb       # جلسه ۹: شبکه عصبی تشخیص گربه و سگ (NumPy و MLP)، OpenCV و چالش hidden_neurons
 │   ├── tree_depth_curve.png                # نمودار استخراج‌شده تحلیل بیش‌برازش عمق درخت تصمیم (max_depth)
-│   └── README.md                           # گزارش جامع، جداول مقایسه‌ای و تحلیل مشاهده-دلیل-نتیجه تکالیف ۱ تا ۷
+│   └── README.md                           # گزارش جامع، جداول مقایسه‌ای و تحلیل مشاهده-دلیل-نتیجه تکالیف ۱ تا ۹
 │
 ├── movie_book_recommender_project/         # بسته اصلی توسعه سیستم هوشمند پیشنهاددهنده
 │   ├── Step-1/                             # گام اول: تعریف مسئله، مدل‌سازی محیط و شبیه‌سازی عامل‌ها
@@ -459,7 +460,7 @@ movie-book-recommender/
 
 ## 🧪 بخش تکالیف و کارگاه‌های هفتگی آزمایشگاه هوش مصنوعی
 
-کلیه تمرین‌های آزمایشگاه تا جلسه هفتم در پوشه اختصاصی `weekly_assignments/` مستندسازی و اجرا شده‌اند:
+کلیه تمرین‌های آزمایشگاه تا جلسه نهم در پوشه اختصاصی `weekly_assignments/` مستندسازی و اجرا شده‌اند:
 
 <table dir="rtl" style="width: 100%; text-align: right;">
   <thead>
@@ -505,6 +506,13 @@ movie-book-recommender/
       <td style="text-align: right;">سیستم پیشنهاددهنده و خوشه‌بندی</td>
       <td style="text-align: right;" dir="ltr"><a href="weekly_assignments/lab5_recommender_clustering.ipynb"><code>lab5_recommender_clustering.ipynb</code></a></td>
       <td style="text-align: right;">فیلتر مشارکتی (RMSE=0.984)، خوشه‌بندی K-Means، شباهت متنی TF-IDF و چالش‌های تنظیم پارامتر (Optimal k=3 با RMSE=0.960) و Precision@3=0.319</td>
+      <td style="text-align: right;">تکمیل ✅</td>
+    </tr>
+    <tr>
+      <td style="text-align: right;"><b>نهم</b></td>
+      <td style="text-align: right;">شبکه عصبی تشخیص گربه و سگ و OpenCV</td>
+      <td style="text-align: right;" dir="ltr"><a href="weekly_assignments/lab6_cat_dog_neural_net.ipynb"><code>lab6_cat_dog_neural_net.ipynb</code></a></td>
+      <td style="text-align: right;">شبکه عصبی دستی NumPy (دقت 0.978)، مدل MLPClassifier (دقت 0.994)، پردازش تصویر Canny در OpenCV و چالش تنظیم تعداد نورون‌های پنهان (بهینه: ۳۲ و ۶۴ نورون با دقت 0.994)</td>
       <td style="text-align: right;">تکمیل ✅</td>
     </tr>
   </tbody>
@@ -616,7 +624,7 @@ jupyter notebook lab5_recommender_clustering.ipynb
 - [x] **گام چهارم:** گزینش معیارهای ارزیابی آفلاین پیش‌بینی و رتبه‌بندی (RMSE, MAE, Recall@K, NDCG@K)
 - [x] **گام پنجم:** ممیزی داده‌های چندحوزه‌ای، پیاده‌سازی و ارزیابی الگوریتم اصلی (Collaborative Filtering) در برابر مدل‌های پایه و تحلیل حساسیت پارامتر $k$
 - [x] **گام ششم:** طراحی لایه رتبه‌بندی مجدد تنوع‌محور (`MMR`)، فرمولاسیون ریاضی، قانون شکستن تساوی رسانه‌ای و تعریف پروتکل ارزیابی `ILD` و `CDR` در `Step-6/DESIGN.md`
-- [x] **تمرین‌های هفتگی:** تکمیل کامل تکالیف جلسات ۱ تا ۷ به همراه چالش‌های ۸ جهته، Misère، nim_sum، منحنی بیش‌برازش، تنظیم $k$ و Precision@3
+- [x] **تمرین‌های هفتگی:** تکمیل کامل تکالیف جلسات ۱ تا ۹ به همراه چالش‌های ۸ جهته، Misère، nim_sum، منحنی بیش‌برازش، تنظیم $k$، Precision@3 و تنظیم تعداد نورون‌های لایه پنهان (`hidden_neurons`)
 - [ ] **فاز نهایی:** ارزیابی نهایی و یکپارچه‌سازی ماژول‌های گروه در نسخه نهایی سامانه
 
 ---
